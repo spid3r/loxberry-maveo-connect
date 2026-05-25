@@ -1,6 +1,10 @@
 ====== Maveo Connect / Marantec (Connect Stick over MQTT) ======
 
 ++++ Version History |
+**Version 1.2.2**
+
+  * **release:** refresh beta preview semver examples for 1.2.x line (1ba728b)
+
 **Version 1.2.1**
 
   * **deps:** keep maveo-connect-stick-client only in service workspace (de791dd)
