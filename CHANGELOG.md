@@ -1,3 +1,10 @@
+## [1.2.2-beta.1](https://github.com/spid3r/loxberry-maveo-connect/compare/v1.2.1...v1.2.2-beta.1) (2026-05-25)
+
+
+### Bug Fixes
+
+* **release:** refresh beta preview semver examples for 1.2.x line ([1ba728b](https://github.com/spid3r/loxberry-maveo-connect/commit/1ba728be38667f9454fad2ff0afe8c65205cf42f))
+
 ## [1.2.1](https://github.com/spid3r/loxberry-maveo-connect/compare/v1.2.0...v1.2.1) (2026-05-25)
 
 

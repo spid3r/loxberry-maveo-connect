@@ -396,14 +396,15 @@ flowchart LR
   from conventional commits → stable `vX.Y.Z` tag, **`release.cfg`** updated, GitHub
   Release with the plugin ZIP attached.
 - **`beta`** uses the same semantic-release config with the **`beta`** pre-release
-  branch → preview semver such as **`1.2.0-beta.1`** (the number before `-beta` is the
-  **upcoming stable** version from commits on `beta`). **`prerelease.cfg`** is the
-  autoupdate pointer for beta testers; CHANGELOG is updated like on `main`.
+  branch → preview semver such as **`1.3.0-beta.1`** while stable is **`1.2.1`** (the
+  number before `-beta` is the **upcoming stable** from commits on `beta`). A `fix:` on
+  `beta` after `1.2.1` yields **`1.2.2-beta.1`**. **`prerelease.cfg`** on branch
+  `beta` is updated automatically; ignore legacy `1.0.1-beta.*` tags from the old lane.
 - Merge **`fix/*` / `feature/*` → `beta`** (PR), then push **`beta`** to publish betas.
   Merge **`beta` → `main`** when shipping stable.
 
-**SemVer on the appliance:** With **preview** pre-releases (e.g. `1.2.0-beta.1` while
-stable is `1.1.0`), SemVer treats the beta as **newer** than the installed stable —
+**SemVer on the appliance:** With **preview** pre-releases (e.g. `1.3.0-beta.1` while
+stable is `1.2.1`), SemVer treats the beta as **newer** than the installed stable —
 “Pre- und Releases” can offer it without a manual ZIP first. Same-line betas
 (e.g. `1.1.0-beta.3` vs stable `1.1.0`) are **older** than stable; install a beta ZIP
 once to switch lines. User-facing notes: LoxWiki section **„Pre-Releases und Autoupdate
