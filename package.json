@@ -78,7 +78,6 @@
     "dotenv-cli": "^11.0.0",
     "husky": "^9.1.7",
     "loxberry-client-library": "^1.2.0",
-    "maveo-connect-stick-client": "^1.1.0",
     "mocha": "^11.7.6",
     "semantic-release": "^25.0.3",
     "sharp": "^0.34.5",
