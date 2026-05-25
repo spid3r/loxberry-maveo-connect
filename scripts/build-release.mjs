@@ -22,7 +22,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import archiver from "archiver";
+import { ZipArchive } from "archiver";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -183,11 +183,11 @@ const zipPath = path.join(distDir, zipName);
 
 await new Promise((resolve, reject) => {
   const output = fs.createWriteStream(zipPath);
-  const archive = archiver("zip", { zlib: { level: 9 } });
+  const archive = new ZipArchive({ zlib: { level: 9 } });
   output.on("close", resolve);
   archive.on("error", reject);
   archive.pipe(output);
-  for (const d of dirsOrdered) archive.append(Buffer.alloc(0), { name: d });
+  for (const d of dirsOrdered) archive.append(null, { name: d });
   for (const f of fileEntries) {
     const opts = executableSet.has(f.zipPath) ? { name: f.zipPath, mode: 0o755 } : { name: f.zipPath };
     archive.file(f.abs, opts);

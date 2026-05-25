@@ -21,12 +21,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Checkout maveo-connect-stick-client (sources for npm link step)
-        uses: actions/checkout@v6
-        with:
-          repository: spid3r/maveo-connect-stick-client
-          path: maveo-connect-stick-client
-
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
