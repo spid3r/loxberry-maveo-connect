@@ -1,6 +1,10 @@
 ====== Maveo Connect / Marantec (Connect Stick over MQTT) ======
 
 ++++ Version History |
+**Version 1.2.1**
+
+  * **deps:** keep maveo-connect-stick-client only in service workspace (de791dd)
+
 **Version 1.2.0**
 
   * **wiki:** add curated Loxone wiring gallery section (d9ba882)

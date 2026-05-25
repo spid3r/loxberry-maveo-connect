@@ -1,3 +1,10 @@
+## [1.2.1](https://github.com/spid3r/loxberry-maveo-connect/compare/v1.2.0...v1.2.1) (2026-05-25)
+
+
+### Bug Fixes
+
+* **deps:** keep maveo-connect-stick-client only in service workspace ([de791dd](https://github.com/spid3r/loxberry-maveo-connect/commit/de791ddf6ae90750ab9508e55627941e63413234))
+
 # [1.2.0](https://github.com/spid3r/loxberry-maveo-connect/compare/v1.1.1...v1.2.0) (2026-05-03)
 
 
