@@ -3,15 +3,15 @@ import type { AddressInfo } from "node:net";
 import { expect } from "chai";
 import { createDaemonRequestHandler, buildStatus } from "../service/src/daemonHttp.js";
 import type { DaemonMutableState } from "../service/src/daemonHttp.js";
-import type { StickClientPort } from "../service/src/stickClientPort.js";
-import type { PluginSettings } from "../service/src/settings.js";
-import { createLogger } from "../service/src/logger.js";
 import type {
+  StickClientPort,
   AutomaticMqttReclaimOptions,
   GarageDoorCommand,
   MaveoSession,
   MqttSessionLostEvent,
-} from "maveo-connect-stick-client";
+} from "../service/src/stickClientPort.js";
+import type { PluginSettings } from "../service/src/settings.js";
+import { createLogger } from "../service/src/logger.js";
 
 function minimalSettings(): PluginSettings {
   return {

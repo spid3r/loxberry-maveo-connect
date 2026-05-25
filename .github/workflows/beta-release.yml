@@ -1,5 +1,5 @@
-# Beta prereleases: explicit `{latest-stable}-beta.N` (only N increments).
-# semantic-release runs only on `main` (see release.yml); it does not model this policy.
+# Pre-releases on `beta`: semantic-release pre-release branch (see .releaserc.json).
+# Topic branches (fix/*, feature/*) merge to `beta` via PR; only `beta` publishes betas.
 name: Beta release
 
 on:
@@ -7,12 +7,14 @@ on:
     branches: [beta]
 
 jobs:
-  beta:
+  release:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      issues: write
+      pull-requests: write
     concurrency:
-      group: beta-release-${{ github.ref_name }}
+      group: semantic-release-beta
       cancel-in-progress: false
 
     steps:
@@ -21,12 +23,6 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: true
-
-      - name: Checkout maveo-connect-stick-client (sources for npm link step)
-        uses: actions/checkout@v6
-        with:
-          repository: spid3r/maveo-connect-stick-client
-          path: maveo-connect-stick-client
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -42,7 +38,7 @@ jobs:
       - name: Typecheck and unit tests
         run: npm run typecheck && npm test
 
-      - name: Beta release (tag + GitHub pre-release + ZIP)
-        run: npm run release:beta
+      - name: Semantic release (pre-release on beta; ZIP + prerelease.cfg in prepare)
+        run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

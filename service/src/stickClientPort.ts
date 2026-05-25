@@ -11,6 +11,13 @@ import type {
   MqttTransportState,
 } from "maveo-connect-stick-client";
 
+export type {
+  AutomaticMqttReclaimOptions,
+  GarageDoorCommand,
+  MaveoSession,
+  MqttSessionLostEvent,
+};
+
 export type StickClientPort = {
   login(): Promise<MaveoSession>;
   connectMqtt(): Promise<void>;

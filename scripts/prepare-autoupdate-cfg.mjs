@@ -1,6 +1,6 @@
 /**
  * Updates `release.cfg` (stable) OR `prerelease.cfg` (X.Y.Z-beta.N) — never both —
- * with the URL of the GitHub Release ZIP that semantic-release / beta-release.mjs is
+ * with the URL of the GitHub Release ZIP that semantic-release is
  * about to publish. This file feeds LoxBerry's auto-update mechanism: stable users
  * pin to release.cfg, beta testers can point INFOURL/ARCHIVEURL to prerelease.cfg.
  */

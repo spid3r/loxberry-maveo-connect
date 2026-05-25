@@ -1,6 +1,6 @@
 node_modules/
 
-# Nested clone for CI (postinstall links this into node_modules)
+# Optional local clone for `npm run link:maveo` (side-by-side dev)
 /maveo-connect-stick-client/
 
 service/node_modules/

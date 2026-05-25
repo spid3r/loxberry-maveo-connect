@@ -9,7 +9,6 @@
   "description": "LoxBerry 3 plugin: Maveo Connect garage (Node daemon + PHP UI)",
   "scripts": {
     "prepare": "husky",
-    "postinstall": "node ./scripts/postinstall-stick-client.mjs",
     "build:icons": "node ./scripts/resize-plugin-icons.mjs",
     "build": "npm run build --workspace=maveoconnect-service",
     "clean": "node -e \"import('node:fs').then((m)=>{m.rmSync('dist',{recursive:true,force:true});m.rmSync('dist-staging',{recursive:true,force:true});})\"",
@@ -38,7 +37,7 @@
     "test:e2e:full:go": "dotenv -e .env -- node ./scripts/run-e2e-full.mjs --yes-i-am-developer",
     "link:maveo": "node ./scripts/link-maveo-client.mjs",
     "release:dry-run": "semantic-release --dry-run",
-    "release:beta": "node ./scripts/beta-release.mjs"
+    "release:beta:dry-run": "semantic-release --dry-run --branches beta"
   },
   "repository": {
     "type": "git",
@@ -53,30 +52,36 @@
   "engines": {
     "node": ">=20"
   },
+  "overrides": {
+    "brace-expansion": "^5.0.6",
+    "diff": "^9.0.0",
+    "ip-address": "^10.2.0",
+    "serialize-javascript": "^7.0.5",
+    "npm": "11.15.0"
+  },
   "devDependencies": {
-    "@commitlint/cli": "^20.5.3",
-    "@commitlint/config-conventional": "^20.5.3",
-    "@playwright/test": "^1.59.1",
+    "@commitlint/cli": "^21.0.1",
+    "@commitlint/config-conventional": "^21.0.1",
+    "@playwright/test": "^1.60.0",
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/exec": "^7.1.0",
     "@semantic-release/git": "^10.0.1",
-    "@semantic-release/github": "^12.0.6",
-    "@semantic-release/release-notes-generator": "^14.1.0",
+    "@semantic-release/github": "^12.0.8",
+    "@semantic-release/release-notes-generator": "^14.1.1",
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^25.6.0",
-    "archiver": "^7.0.1",
+    "@types/node": "^25.9.1",
+    "archiver": "^8.0.0",
     "c8": "^11.0.0",
     "chai": "^6.2.2",
     "dotenv-cli": "^11.0.0",
     "husky": "^9.1.7",
     "loxberry-client-library": "^1.2.0",
-    "mocha": "^11.7.5",
+    "mocha": "^11.7.6",
     "semantic-release": "^25.0.3",
-    "semver": "^7.7.4",
     "sharp": "^0.34.5",
-    "tsx": "^4.21.0",
+    "tsx": "^4.22.3",
     "typescript": "^6.0.3"
   }
 }

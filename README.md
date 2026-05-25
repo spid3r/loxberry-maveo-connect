@@ -132,6 +132,10 @@ Full destructive E2E: [`scripts/run-e2e-full.mjs`](./scripts/run-e2e-full.mjs).
 
 1. Download the latest plugin ZIP from
    [GitHub Releases](https://github.com/spid3r/loxberry-maveo-connect/releases).
+   **Install from URL:** use the **release asset** ZIP link
+   (`…/releases/download/vVERSION/loxberry-plugin-maveoconnect-VERSION.zip`), not
+   “Source code”. **Pre-releases** (beta builds) live on the same Releases page under
+   **Pre-releases** — e.g. `1.2.0-beta.1` previews the upcoming `1.2.0` stable line.
 2. **System → Plugins** → install.
 3. Open plugin → **Einstellungen / Settings** → enter Maveo email + password →
    **Anmeldung prüfen / Test login** → pick the **thing** → **Save**.
@@ -381,7 +385,7 @@ flowchart LR
   CI --> M
   CI --> B
   M --> SR["semantic-release → stable + CHANGELOG + release.cfg"]
-  B --> BR["beta-release.mjs → {stable}-beta.N + prerelease.cfg"]
+  B --> BR["semantic-release → {nextStable}-beta.N + prerelease.cfg"]
   SR --> ZIP[GitHub Release: ZIP asset]
   BR --> ZIPB[GitHub prerelease: ZIP asset]
 ```
@@ -391,9 +395,19 @@ flowchart LR
 - **`main`** is bumped by [`semantic-release`](https://github.com/semantic-release/semantic-release)
   from conventional commits → stable `vX.Y.Z` tag, **`release.cfg`** updated, GitHub
   Release with the plugin ZIP attached.
-- **`beta`** runs [`scripts/beta-release.mjs`](./scripts/beta-release.mjs) — version
-  is always `{latest stable}-beta.N`; only `N` increments. **`prerelease.cfg`** is
-  the autoupdate pointer for beta testers; CHANGELOG also gets a beta block.
+- **`beta`** uses the same semantic-release config with the **`beta`** pre-release
+  branch → preview semver such as **`1.2.0-beta.1`** (the number before `-beta` is the
+  **upcoming stable** version from commits on `beta`). **`prerelease.cfg`** is the
+  autoupdate pointer for beta testers; CHANGELOG is updated like on `main`.
+- Merge **`fix/*` / `feature/*` → `beta`** (PR), then push **`beta`** to publish betas.
+  Merge **`beta` → `main`** when shipping stable.
+
+**SemVer on the appliance:** With **preview** pre-releases (e.g. `1.2.0-beta.1` while
+stable is `1.1.0`), SemVer treats the beta as **newer** than the installed stable —
+“Pre- und Releases” can offer it without a manual ZIP first. Same-line betas
+(e.g. `1.1.0-beta.3` vs stable `1.1.0`) are **older** than stable; install a beta ZIP
+once to switch lines. User-facing notes: LoxWiki section **„Pre-Releases und Autoupdate
+(Beta)“** (from `npm run wiki:build`).
 
 ## Building & development
 
@@ -421,7 +435,7 @@ PNGs back to `icons/icon_*.png` and `webfrontend/htmlauth/icon_64.png` —
 | `npm run release:zip` | end-to-end: icons + bundle + ZIP |
 | `npm run verify:zip` | sanity-check the ZIP (no dev junk; required paths present) |
 | `npm run release:dry-run` | preview the next stable semver without publishing |
-| `npm run release:beta` | (CI lane) tag + push `vX.Y.Z-beta.N` + GitHub prerelease |
+| `npm run release:beta:dry-run` | preview the next beta pre-release on branch `beta` |
 | `npm run plugins:deploy` | install/upgrade the ZIP on the appliance via `loxberry-client` |
 | `npm run wiki:build` | generate + validate the LoxWiki DokuWiki start page |
 
