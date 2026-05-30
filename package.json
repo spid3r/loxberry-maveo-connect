@@ -60,7 +60,7 @@
     "npm": "11.15.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.0.1",
+    "@commitlint/cli": "^21.0.2",
     "@commitlint/config-conventional": "^21.0.1",
     "@playwright/test": "^1.60.0",
     "@semantic-release/changelog": "^6.0.3",
